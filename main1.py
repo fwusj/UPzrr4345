@@ -1,7 +1,7 @@
 from PyQt6.QtWidgets import QApplication, QMainWindow
 import interface
 
-class MyForm(QMainWindow, interface.UI_MainWindow):
+class MyForm(QMainWindow, interface.Ui_MainWindow):
     def __init__(self):
         super().__init__()
         self.setupUi(self)
