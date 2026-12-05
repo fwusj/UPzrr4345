@@ -242,7 +242,7 @@ class MyForm(QMainWindow, Ui_MainWindow):
         if self.temperature > self.current_limit():
             self.set_window_state("Открыто", "Высокая температура")
         else:
-            self.set_window_state("Закрыто", "Температура ниже порога")
+            self.set_window_state("Закрыто", "Низкая температура")
 
     def update_temperature(self):
         self.temperature = round(random.uniform(15.0, 40.0), 1)
