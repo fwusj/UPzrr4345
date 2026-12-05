@@ -1,12 +1,13 @@
 import sys
 import sqlite3
-import random
+import serial
 from datetime import datetime
 from PyQt6.QtCore import QTimer
 from PyQt6.QtWidgets import QApplication, QMainWindow, QTableWidgetItem, QHeaderView
 from interface import Ui_MainWindow
 
 DB_NAME = "upr.db"
+COM_PORT = "COM5"
 
 def connect_db():
     return sqlite3.connect(DB_NAME)
@@ -49,43 +50,7 @@ def create_database():
             VALUES (1, 27.0, 'Автоматический')
         """)
 
-        cur.execute("SELECT COUNT(*) FROM readings")
-        if cur.fetchone()[0] == 0:
-            add_random_data(cur, 100)
-
         conn.commit()
-
-def add_random_data(cur, count):
-    limit = 27.0
-    state = "Закрыто"
-    for _ in range(count):
-        temperature = round(random.uniform(15.0, 40.0), 1)
-        mode = "Автоматический"
-
-        if mode == "Автоматический":
-            new_state = "Открыто" if temperature > limit else "Закрыто"
-            reason = "Автоматический режим"
-        else:
-            new_state = random.choice(["Открыто", "Закрыто"])
-            reason = "Ручной режим"
-
-        date = str(datetime.now())
-
-        cur.execute("""
-            INSERT INTO readings
-            (temperature, mode, window_state, created_at)
-            VALUES (?, ?, ?, ?)
-        """, (temperature, mode, new_state, date))
-
-        if new_state != state:
-            action = "Открытие" if new_state == "Открыто" else "Закрытие"
-            cur.execute("""
-                INSERT INTO history
-                (action, reason, temperature, created_at)
-                VALUES (?, ?, ?, ?)
-            """, (action, reason, temperature, date))
-
-        state = new_state
 
 def get_settings():
     with connect_db() as conn:
@@ -136,8 +101,17 @@ class MyForm(QMainWindow, Ui_MainWindow):
         super().__init__()
         self.setupUi(self)
 
-        self.temperature = round(random.uniform(15.0, 40.0), 1)
+        self.temperature = 0.0
         self.state = "Закрыто"
+
+        self.serial = serial.Serial(COM_PORT, 9600, timeout=0)
+        self.serial_buffer = ""
+
+        self.serial_timer = QTimer(self)
+        self.serial_timer.timeout.connect(self.read_serial)
+        self.serial_timer.start(100)
+
+        QTimer.singleShot(2000, self.send_current_state)
 
         limit, mode = get_settings()
         self.tempSpin.setValue(limit)
@@ -162,14 +136,44 @@ class MyForm(QMainWindow, Ui_MainWindow):
         self.statistics_timer = QTimer(self)
         self.statistics_timer.timeout.connect(self.show_statistics)
         self.statistics_timer.start(2000)
-        self.timer = QTimer(self)
-        self.timer.timeout.connect(self.update_temperature)
-        self.timer.start(2000)
 
         self.statusbar.showMessage("Программа запущена.")
 
     def current_mode(self):
         return self.modeCombo.currentText()
+
+    def read_serial(self):
+        if self.serial.in_waiting:
+            self.serial_buffer += self.serial.read(
+                self.serial.in_waiting
+            ).decode("utf-8", errors="ignore")
+
+        while "\n" in self.serial_buffer:
+            line, self.serial_buffer = self.serial_buffer.split("\n", 1)
+
+            if line.startswith("TEMP:"):
+                try:
+                    self.temperature = float(line[5:])
+
+                    if self.current_mode() == "Автоматический":
+                        self.apply_automatic_mode()
+
+                    self.update_labels()
+
+                    save_reading(
+                        self.temperature,
+                        self.current_mode(),
+                        self.state
+                    )
+                except ValueError:
+                    pass
+
+    def send_state(self, state):
+        self.serial.write(f"STATE:{state}\n".encode())
+
+    def send_current_state(self):
+        state = "OPEN" if self.state == "Открыто" else "CLOSED"
+        self.send_state(state)
 
     def current_limit(self):
         return self.tempSpin.value()
@@ -188,9 +192,15 @@ class MyForm(QMainWindow, Ui_MainWindow):
             return
 
         self.state = new_state
+
         action = "Открытие" if new_state == "Открыто" else "Закрытие"
+
+        state = "OPEN" if new_state == "Открыто" else "CLOSED"
+        self.send_state(state)
+
         save_action(action, reason, self.temperature)
         self.update_labels()
+
         self.statusbar.showMessage(
             f"{action} окна. Температура: {self.temperature:.1f} °C",
             4000
@@ -248,14 +258,7 @@ class MyForm(QMainWindow, Ui_MainWindow):
         else:
             self.set_window_state("Закрыто", "Низкая температура")
 
-    def update_temperature(self):
-        self.temperature = round(random.uniform(15.0, 40.0), 1)
 
-        if self.current_mode() == "Автоматический":
-            self.apply_automatic_mode()
-
-        self.update_labels()
-        save_reading(self.temperature, self.current_mode(), self.state)
 
     def open_window(self):
         if self.current_mode() != "Ручной":
