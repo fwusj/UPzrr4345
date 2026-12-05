@@ -206,7 +206,7 @@ class MyForm(QMainWindow, Ui_MainWindow):
         self.tableState.setRowCount(len(rows))
         self.tableState.setColumnCount(5)
         self.tableState.setHorizontalHeaderLabels([
-            "id", "Действие", "Режим", "Температура", "Время"
+            "id", "Действие", "Причина", "Температура", "Время"
         ])
 
         for i, row in enumerate(rows):
