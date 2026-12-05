@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>516</width>
-    <height>358</height>
+    <width>364</width>
+    <height>437</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -27,58 +27,85 @@ color: rgb(255, 255, 255);</string>
       <property name="title">
        <string>Текущие состояния</string>
       </property>
-      <widget class="QWidget" name="gridLayoutWidget">
-       <property name="geometry">
-        <rect>
-         <x>10</x>
-         <y>20</y>
-         <width>461</width>
-         <height>61</height>
-        </rect>
-       </property>
-       <layout class="QGridLayout" name="gridLayout">
-        <item row="0" column="0">
-         <widget class="QLabel" name="tempTitle">
-          <property name="styleSheet">
-           <string notr="true">font: 900 10pt &quot;Arial&quot;;</string>
-          </property>
+      <layout class="QVBoxLayout" name="verticalLayout_3">
+       <item>
+        <layout class="QGridLayout" name="gridLayout">
+         <item row="1" column="0">
+          <widget class="QLabel" name="windowTitle">
+           <property name="styleSheet">
+            <string notr="true">font: 900 10pt &quot;Arial&quot;;</string>
+           </property>
+           <property name="text">
+            <string>Окно:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="0">
+          <widget class="QLabel" name="tempTitle">
+           <property name="styleSheet">
+            <string notr="true">font: 900 10pt &quot;Arial&quot;;</string>
+           </property>
+           <property name="text">
+            <string>Температура:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QLabel" name="windowValue">
+           <property name="styleSheet">
+            <string notr="true">font: 900 12pt &quot;Segoe UI&quot;;</string>
+           </property>
+           <property name="text">
+            <string>Закрыто</string>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QLabel" name="tempValue">
+           <property name="styleSheet">
+            <string notr="true">font: 900 12pt &quot;Segoe UI&quot;;</string>
+           </property>
+           <property name="text">
+            <string>25 °C</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <widget class="QTableWidget" name="tableState">
+         <property name="styleSheet">
+          <string notr="true">color: rgb(0, 0, 0);
+background-color: rgb(255, 255, 255);</string>
+         </property>
+         <column>
           <property name="text">
-           <string>Температура:</string>
+           <string>id</string>
           </property>
-         </widget>
-        </item>
-        <item row="1" column="0">
-         <widget class="QLabel" name="windowTitle">
-          <property name="styleSheet">
-           <string notr="true">font: 900 10pt &quot;Arial&quot;;</string>
-          </property>
+         </column>
+         <column>
           <property name="text">
-           <string>Окно:</string>
+           <string>Действие</string>
           </property>
-         </widget>
-        </item>
-        <item row="0" column="1">
-         <widget class="QLabel" name="tempValue">
-          <property name="styleSheet">
-           <string notr="true">font: 900 12pt &quot;Segoe UI&quot;;</string>
-          </property>
+         </column>
+         <column>
           <property name="text">
-           <string>25 °C</string>
+           <string>Причина</string>
           </property>
-         </widget>
-        </item>
-        <item row="1" column="1">
-         <widget class="QLabel" name="windowValue">
-          <property name="styleSheet">
-           <string notr="true">font: 900 12pt &quot;Segoe UI&quot;;</string>
-          </property>
+         </column>
+         <column>
           <property name="text">
-           <string>Закрыто</string>
+           <string>Температура</string>
           </property>
-         </widget>
-        </item>
-       </layout>
-      </widget>
+         </column>
+         <column>
+          <property name="text">
+           <string>Время</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+      </layout>
      </widget>
     </item>
     <item>
@@ -89,80 +116,74 @@ color: rgb(255, 255, 255);</string>
       <property name="title">
        <string>Настройки управления</string>
       </property>
-      <widget class="QWidget" name="gridLayoutWidget_2">
-       <property name="geometry">
-        <rect>
-         <x>10</x>
-         <y>20</y>
-         <width>461</width>
-         <height>71</height>
-        </rect>
-       </property>
-       <layout class="QGridLayout" name="gridLayout_2">
-        <item row="0" column="0">
-         <widget class="QLabel" name="modeTitle">
-          <property name="styleSheet">
-           <string notr="true">font: 900 10pt &quot;Arial&quot;;</string>
-          </property>
-          <property name="text">
-           <string>Режим работы:</string>
-          </property>
-         </widget>
-        </item>
-        <item row="0" column="1">
-         <widget class="QComboBox" name="modeCombo">
-          <property name="styleSheet">
-           <string notr="true">font: 900 12pt &quot;Segoe UI&quot;;</string>
-          </property>
-          <item>
-           <property name="text">
-            <string>Автоматический</string>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <layout class="QGridLayout" name="gridLayout_2">
+         <item row="0" column="0">
+          <widget class="QLabel" name="modeTitle">
+           <property name="styleSheet">
+            <string notr="true">font: 900 10pt &quot;Arial&quot;;</string>
            </property>
-          </item>
-          <item>
            <property name="text">
-            <string>Ручной</string>
+            <string>Режим работы:</string>
            </property>
-          </item>
-         </widget>
-        </item>
-        <item row="1" column="0">
-         <widget class="QLabel" name="tempTresholdTitle">
-          <property name="styleSheet">
-           <string notr="true">font: 900 10pt &quot;Arial&quot;;</string>
-          </property>
-          <property name="text">
-           <string>Порог температуры:</string>
-          </property>
-         </widget>
-        </item>
-        <item row="1" column="1">
-         <widget class="QDoubleSpinBox" name="tempSpin">
-          <property name="styleSheet">
-           <string notr="true">font: 900 12pt &quot;Segoe UI&quot;;</string>
-          </property>
-          <property name="suffix">
-           <string>°C</string>
-          </property>
-          <property name="decimals">
-           <number>1</number>
-          </property>
-          <property name="minimum">
-           <double>10.000000000000000</double>
-          </property>
-          <property name="maximum">
-           <double>45.000000000000000</double>
-          </property>
-          <property name="singleStep">
-           <double>0.500000000000000</double>
-          </property>
-          <property name="value">
-           <double>27.000000000000000</double>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </widget>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QComboBox" name="modeCombo">
+           <property name="styleSheet">
+            <string notr="true">font: 900 12pt &quot;Segoe UI&quot;;</string>
+           </property>
+           <item>
+            <property name="text">
+             <string>Автоматический</string>
+            </property>
+           </item>
+           <item>
+            <property name="text">
+             <string>Ручной</string>
+            </property>
+           </item>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="tempTresholdTitle">
+           <property name="styleSheet">
+            <string notr="true">font: 900 10pt &quot;Arial&quot;;</string>
+           </property>
+           <property name="text">
+            <string>Порог температуры:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QDoubleSpinBox" name="tempSpin">
+           <property name="styleSheet">
+            <string notr="true">font: 900 12pt &quot;Segoe UI&quot;;</string>
+           </property>
+           <property name="suffix">
+            <string>°C</string>
+           </property>
+           <property name="decimals">
+            <number>1</number>
+           </property>
+           <property name="minimum">
+            <double>10.000000000000000</double>
+           </property>
+           <property name="maximum">
+            <double>45.000000000000000</double>
+           </property>
+           <property name="singleStep">
+            <double>0.500000000000000</double>
+           </property>
+           <property name="value">
+            <double>27.000000000000000</double>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
      </widget>
     </item>
     <item>

@@ -3,7 +3,7 @@ import sqlite3
 import random
 from datetime import datetime
 from PyQt6.QtCore import QTimer
-from PyQt6.QtWidgets import QApplication, QMainWindow
+from PyQt6.QtWidgets import QApplication, QMainWindow, QTableWidgetItem
 from interface import Ui_MainWindow
 
 DB_NAME = "upr.db"
@@ -128,7 +128,7 @@ def save_action(action, reason, temperature):
             action,
             reason,
             temperature,
-            str(datetime.now())
+            str(datetime.now().strftime("%Y-%m-%d %H:%M:%S"))
         ))
 
 class MyForm(QMainWindow, Ui_MainWindow):
@@ -154,7 +154,10 @@ class MyForm(QMainWindow, Ui_MainWindow):
             self.apply_automatic_mode()
 
         self.update_labels()
-
+        self.show_statistics()
+        self.statistics_timer = QTimer(self)
+        self.statistics_timer.timeout.connect(self.show_statistics)
+        self.statistics_timer.start(2000)
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.update_temperature)
         self.timer.start(2000)
@@ -189,14 +192,42 @@ class MyForm(QMainWindow, Ui_MainWindow):
             4000
         )
 
+    def show_statistics(self):
+        with connect_db() as conn:
+            cur = conn.cursor()
+            cur.execute("""
+                SELECT id, action, reason, temperature, created_at
+                FROM history
+                ORDER BY id DESC
+                LIMIT 5
+            """)
+            rows = cur.fetchall()
+
+        self.tableState.setRowCount(len(rows))
+        self.tableState.setColumnCount(5)
+        self.tableState.setHorizontalHeaderLabels([
+            "id", "Действие", "Режим", "Температура", "Время"
+        ])
+
+        for i, row in enumerate(rows):
+            for j, value in enumerate(row):
+                if j == 3:
+                    value = f"{value} °C"
+
+                self.tableState.setItem(
+                    i, j, QTableWidgetItem(str(value))
+                )
+
     def change_mode(self, mode):
         save_settings(self.current_limit(), mode)
         self.update_controls()
 
         if mode == "Автоматический":
             self.apply_automatic_mode()
+            self.tempSpin.setEnabled(True)
             self.statusbar.showMessage("Включен автоматический режим.", 3000)
         else:
+            self.tempSpin.setDisabled(True)
             self.statusbar.showMessage("Включен ручной режим.", 3000)
 
         save_reading(self.temperature, mode, self.state)
