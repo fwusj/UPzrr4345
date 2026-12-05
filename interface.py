@@ -12,7 +12,8 @@ from PyQt6 import QtCore, QtGui, QtWidgets
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         MainWindow.setObjectName("MainWindow")
-        MainWindow.resize(364, 437)
+        MainWindow.resize(565, 437)
+        MainWindow.setMaximumSize(QtCore.QSize(620, 16777215))
         MainWindow.setStyleSheet("background-color: rgb(0, 85, 127);\n"
 "color: rgb(255, 255, 255);")
         self.centralwidget = QtWidgets.QWidget(parent=MainWindow)
@@ -20,6 +21,7 @@ class Ui_MainWindow(object):
         self.verticalLayout = QtWidgets.QVBoxLayout(self.centralwidget)
         self.verticalLayout.setObjectName("verticalLayout")
         self.stateBox = QtWidgets.QGroupBox(parent=self.centralwidget)
+        self.stateBox.setMaximumSize(QtCore.QSize(547, 16777215))
         self.stateBox.setStyleSheet("font: 700 10pt \"Arial\";")
         self.stateBox.setObjectName("stateBox")
         self.verticalLayout_3 = QtWidgets.QVBoxLayout(self.stateBox)
@@ -44,6 +46,7 @@ class Ui_MainWindow(object):
         self.gridLayout.addWidget(self.tempValue, 0, 1, 1, 1)
         self.verticalLayout_3.addLayout(self.gridLayout)
         self.tableState = QtWidgets.QTableWidget(parent=self.stateBox)
+        self.tableState.setMinimumSize(QtCore.QSize(300, 0))
         self.tableState.setStyleSheet("color: rgb(0, 0, 0);\n"
 "background-color: rgb(255, 255, 255);")
         self.tableState.setObjectName("tableState")

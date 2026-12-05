@@ -6,9 +6,15 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>364</width>
+    <width>565</width>
     <height>437</height>
    </rect>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>620</width>
+    <height>16777215</height>
+   </size>
   </property>
   <property name="windowTitle">
    <string>MainWindow</string>
@@ -21,6 +27,12 @@ color: rgb(255, 255, 255);</string>
    <layout class="QVBoxLayout" name="verticalLayout">
     <item>
      <widget class="QGroupBox" name="stateBox">
+      <property name="maximumSize">
+       <size>
+        <width>547</width>
+        <height>16777215</height>
+       </size>
+      </property>
       <property name="styleSheet">
        <string notr="true">font: 700 10pt &quot;Arial&quot;;</string>
       </property>
@@ -74,6 +86,12 @@ color: rgb(255, 255, 255);</string>
        </item>
        <item>
         <widget class="QTableWidget" name="tableState">
+         <property name="minimumSize">
+          <size>
+           <width>300</width>
+           <height>0</height>
+          </size>
+         </property>
          <property name="styleSheet">
           <string notr="true">color: rgb(0, 0, 0);
 background-color: rgb(255, 255, 255);</string>

@@ -3,7 +3,7 @@ import sqlite3
 import random
 from datetime import datetime
 from PyQt6.QtCore import QTimer
-from PyQt6.QtWidgets import QApplication, QMainWindow, QTableWidgetItem
+from PyQt6.QtWidgets import QApplication, QMainWindow, QTableWidgetItem, QHeaderView
 from interface import Ui_MainWindow
 
 DB_NAME = "upr.db"
@@ -150,6 +150,10 @@ class MyForm(QMainWindow, Ui_MainWindow):
 
         self.update_controls()
 
+        header = self.tableState.horizontalHeader()
+        for col in range(0, 5):
+            header.setSectionResizeMode(col, QHeaderView.ResizeMode.ResizeToContents)
+
         if self.current_mode() == "Автоматический":
             self.apply_automatic_mode()
 
@@ -199,7 +203,7 @@ class MyForm(QMainWindow, Ui_MainWindow):
                 SELECT id, action, reason, temperature, created_at
                 FROM history
                 ORDER BY id DESC
-                LIMIT 5
+                LIMIT 10
             """)
             rows = cur.fetchall()
 
